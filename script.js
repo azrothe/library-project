@@ -20,3 +20,7 @@ function Book(title, author, numPages, haveRead) {
         return `${this.title} by ${this.author}, ${this.numPages} pages, ${haveReadString}`;
     }
 }
+
+function addBookToLibrary(title, author, numPages, haveRead) {
+    myLibrary.push(new Book(title, author, numPages, haveRead));
+}

@@ -34,6 +34,7 @@ body {
     background-color: #596D48;
     color: white;
     border: none;
+    border-radius: 8px;
     box-shadow: 3px 3px 2px rgb(0 0 0 / 10%);
 }
 
@@ -136,8 +137,8 @@ input:focus {
     font-weight: 600;
     border: none;
     border-radius: 8px;
-    width: 235px;
-    height: 50px;
+    width: 200px;
+    height: 60px;
     box-shadow: 3px 3px 2px rgb(0 0 0 / 10%);
 }
 

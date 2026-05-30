@@ -11,13 +11,21 @@ function Book(title, author, numPages, haveRead) {
     this.id = crypto.randomUUID();
     this.info = function() {
         let haveReadString = ""
-        if (haveRead) {
+        if (this.haveRead) {
             haveReadString = "have read";
         }
         else {
             haveReadString = "have not read";
         }
         return `${this.title} by ${this.author}, ${this.numPages} pages, ${haveReadString}`;
+    }
+    this.toggleRead = function() {
+        if (this.haveRead) {
+            this.haveRead = false;
+        }
+        else {
+            this.haveRead = true;
+        }
     }
 }
 
@@ -31,6 +39,7 @@ function displayBooks() {
     for (book of myLibrary) {
         let bookCard = document.createElement("div");
         bookCard.classList.add("book-card");
+        bookCard.dataset.uniqueID = book.id;
         let bookTitle = document.createElement("p");
         bookTitle.textContent = `Title: ${book.title}`;
         bookCard.appendChild(bookTitle);
@@ -41,6 +50,7 @@ function displayBooks() {
         bookPages.textContent = `Length: ${book.numPages} pages`;
         bookCard.appendChild(bookPages);
         let bookRead = document.createElement("p");
+        bookRead.classList.add("book-read");
         if (book.haveRead) {
             bookRead.textContent = "Status: Have read it";
         }
@@ -48,7 +58,48 @@ function displayBooks() {
             bookRead.textContent = "Status: Haven't read it yet";
         }
         bookCard.appendChild(bookRead);
+        
+        let bookCardIcons = document.createElement("div");
+        bookCardIcons.classList.add("book-card-icons");
+        
+        let changeStatusButton = document.createElement("button");
+        bookCardIcons.appendChild(changeStatusButton);
+        let changeStatusButtonImg = document.createElement("img");
+        changeStatusButtonImg.src = "icons/book-marker-outline.svg";
+        changeStatusButtonImg.alt = "Small icon of a book with a marker symbol in the bottom right corner";
+        changeStatusButton.appendChild(changeStatusButtonImg);
+        
+        let removeButton = document.createElement("button");
+        bookCardIcons.appendChild(removeButton);
+        let removeButtonImg = document.createElement("img");
+        removeButtonImg.src = "icons/book-remove-outline.svg";
+        removeButtonImg.alt = "Small icon of a book with an X symbol in the bottom right corner";
+        removeButton.appendChild(removeButtonImg);
+        
+        bookCard.appendChild(bookCardIcons);
+        
         bookCards.appendChild(bookCard);
+
+        changeStatusButton.addEventListener("click", () => {
+            let index = myLibrary.findIndex(book => book.id === bookCard.dataset.uniqueID);
+            if (myLibrary[index].haveRead) {
+                bookRead.innerHTML = "Status: Haven't read it yet";
+            }
+            else {
+                bookRead.innerHTML = "Status: Have read it";
+            }
+            myLibrary[index].toggleRead();
+        });
+
+        removeButton.addEventListener("click", () => {
+            bookCard.remove();
+            let index = myLibrary.findIndex(book => book.id === bookCard.dataset.uniqueID);
+            if (index !== -1) {
+                myLibrary.splice(index, 1);
+            }
+        });
+
+
     }
 }
 

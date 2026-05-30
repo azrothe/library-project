@@ -193,3 +193,18 @@ input:focus {
 .book-card p {
     font-size: 2.0rem;
 }
+
+.book-card-icons {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 15px;
+    padding-right: 15px;
+    gap: 15px;
+}
+
+.book-card-icons button {
+    width: 75px;
+    height: 75px;
+    border: none;
+    background-color: transparent;
+}

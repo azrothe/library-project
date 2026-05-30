@@ -8,6 +8,50 @@
     <script defer src="./script.js"></script>
 </head>
 <body>
+    <div class="add-book-button-container"><button class="add-book-button">+ Add Book</button></div>
+    <div class="add-book-form hidden">
+        <form id="book-form" action="" method="post">       
+            <div class="form-boxes">
+                <h2>Add a new book</h2>
+                <div class="form-section">
+                    <div>
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div>
+                        <label for="author">Author</label>
+                        <input type="text" id="author" name="author" required>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div>
+                        <label for="num-pages">Number of Pages</label>
+                        <input type="number" id="num-pages" name="num-pages" required>
+                    </div>
+                    <div>
+                        <fieldset>
+                            <legend>Have you read this book yet?</legend>
+                            <div class="radio-buttons">
+                                <div>
+                                    <label for="yes">Yes</label>
+                                    <input type="radio" id="yes" name="read-book" value="yes" checked />
+                                </div>
+                                <div>
+                                    <label for="no">No</label>
+                                    <input type="radio" id="no" name="read-book" value="no" />
+                                </div>
+                            </div>               
+                            
+                        </fieldset>
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-submission">
+                <button type="submit" class="form-button">Add Book</button>
+            </div>
+        </form>
+    </div>
     <div class="books">
         <p>Your Books</p>
         <div class="book-cards">
